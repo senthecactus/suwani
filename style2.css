@@ -1,0 +1,135 @@
+/* Set the colour and the position of the background and the elements */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #fae1dd;
+}
+
+.container {
+  position: relative;
+}
+
+.valentines {
+  position: relative;
+  top: 50px;
+  cursor: pointer;
+  animation: up 3s linear infinite;
+}
+
+/* Style the envelope and the card */
+.envelope {
+  position: relative;
+  width: 300px;
+  height: 365px;
+  background-color: #f08080;
+}
+
+.envelope:before {
+  background-color: #f08080;
+  content: "";
+  position: absolute;
+  width: 212px;
+  height: 212px;
+  transform: rotate(45deg);
+  top: -105px;
+  left: 44px;
+  border-radius: 30px 0 0 0;
+}
+
+.card {
+  position: absolute;
+  width: 263px;/*270...248*/
+  height: 355px;/*170,,,343*/
+  top: 5px;
+  left: 19px;
+  box-shadow: -5px -5px 100px rgba(0, 0, 0, 0.4);
+}
+
+
+
+.front {
+  position: absolute;
+  border-right: 280px solid #f4978e;
+  border-top: 195px solid transparent;
+  border-bottom: 165px solid transparent;
+  left: 20px;
+  top: 5px;
+  width: 0;
+  height: 0;
+  z-index: 10;
+}
+
+.front:before {
+  position: absolute;
+  content: "";
+  border-left: 300px solid #f8ad9d;
+  border-top: 365px solid transparent;
+  left: -20px;
+  top: -198px;
+  width: 0;
+  height: 0;
+}
+
+.card {
+  transition: top 0.8s ease, transform 0.6s ease;
+}
+
+.card.open {
+  top: -250px;          /* fully out */
+  transform: scale(1.68); /* zoom in slightly */
+  z-index: 20;
+}
+
+/*
+.valentines.stop {
+  animation: none;
+}
+*/
+
+
+
+/* To move the envelope up and down */
+@keyframes up {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+/* to scale the shadow */
+@keyframes scale {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.85);
+  }
+}
+
+/* --- Mobile Responsive Styles --- */
+@media (max-width: 450px) {
+  .valentines {
+    /* Scale the whole envelope down to fit narrow screens */
+    transform: scale(0.8); 
+  }
+
+  /* When card is open, we need to adjust position so it doesn't go off the top of the screen */
+  .card.open {
+    top: -220px; /* Reduced from -250px */
+    transform: scale(1.4); /* Reduced zoom from 1.68 to fit screen */
+  }
+  
+  /* Ensure the body allows scrolling if the open card is tall */
+  body {
+    height: 100vh; /* Use dynamic viewport height if possible */
+    height: 100dvh; 
+    overflow-y: auto; /* Allow scroll if animation goes off screen */
+    overflow-x: hidden;
+  }
+}

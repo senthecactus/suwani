@@ -1,0 +1,100 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.controls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+canvas {
+  position: absolute;
+}
+svg {
+  position: absolute;
+  display: none;
+}
+
+
+.heart-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  z-index: 2;
+
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+
+  text-shadow:
+    0 0 8px rgba(238, 82, 130, 0.8),
+    0 0 16px rgba(238, 82, 130, 0.6),
+    0 0 32px rgba(238, 82, 130, 0.4);
+}
+
+.names {
+  font-size: 42px;
+  font-weight: 600;
+}
+
+.subtitle {
+  font-size: 22px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.heart-button {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+
+  background: rgba(238, 82, 130, 0.8);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-family: "Playfair Display", serif;
+  border-radius: 25px;
+  cursor: pointer;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease;
+  opacity: 0;
+}
+
+.heart-button:hover {
+  background: rgba(238, 82, 130, 1);
+}
+
+/* --- Mobile Responsive Styles --- */
+@media (max-width: 768px) {
+  .names {
+    font-size: 28px; /* Smaller font for names */
+  }
+
+  .subtitle {
+    font-size: 16px;
+    margin-top: 5px;
+  }
+
+  .heart-text {
+    width: 90%; /* Prevent text from being wider than screen */
+    white-space: nowrap; /* Keep names on one line if possible, or remove to wrap */
+  }
+
+  .heart-button {
+    font-size: 14px;
+    padding: 8px 16px;
+    top: 75%; /* Move button slightly lower to not cover the heart tip */
+  }
+}
